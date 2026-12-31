@@ -1,0 +1,97 @@
+version: v0.4
+project:
+  name: One-equation compression of cutting-plane proofs and exact prices for bounded integer
+    tests
+  description: For a finite integral inequality system with coordinate bounds available before
+    rounding, any nonempty finite list of homogeneous equations can be replaced by one equation
+    in the same coordinates. This preserves every integral upper bound derivable at every positive
+    depth and the corresponding Chvátal–Gomory closures. For finite priced matrix dictionaries
+    at fixed height at least one, a single family of exactly d bounded tests prices all targets
+    in d coordinates over every characteristic-zero field. The development also treats rational
+    residual certificates, sharp separations and quotient bounds. Dimension-only upper bounds
+    on proof depth assume an explicit geometric width statement. The numerical lower implication
+    requires signed feasible points and support conditions.
+  authors:
+  - Devin J. Wright
+  license: Apache-2.0
+  responsible_maintainers:
+  - Devin J. Wright
+classification:
+  arxiv:
+  - math.OC
+  - math.CO
+  - math.NT
+  msc2020:
+  - 90C10
+  - 90C57
+  - 11H06
+  - 03B35
+sources:
+- title: GLN approximate spans, tensor products and the finite product formula
+  type: other
+  id: https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451
+  relationship: adapts
+  location: GaussianModel/Foundations/CostComplexityMeasures
+  license: Apache-2.0
+  note: The matrix pairing and bounded annihilation predicate are adapted from the GLN framework.
+    The price and cutting-plane analysis addresses a finite recovery problem.
+- title: NIGHTFALL quantitative asymmetric tensor transference
+  type: other
+  id: https://github.com/d3lefts/nightfall-gln-tensor-transfer/tree/5839f0d7f04ab29d34d022d5eac861ea94f7e597
+  relationship: adapts
+  note: Uses the same matrix conventions. The prior submission concerns tensor transference,
+    with different theorem statements.
+- title: On the convergence of the affine hull of the Chvátal-Gomory closures
+  type: paper
+  id: https://arxiv.org/abs/1210.6280
+  relationship: background
+- title: Polynomial-time aggregation of integer programming problems
+  type: paper
+  id: https://www2.eecs.berkeley.edu/Pubs/TechRpts/1980/Archive/ERL-m-80-2.pdf
+  relationship: background
+- title: The flatness and subspace flatness conjectures
+  type: paper
+  id: https://arxiv.org/abs/2612.28987
+  relationship: background
+related_formalizations:
+- id: https://github.com/constantterm/gln/tree/9924a353b78b2920c20fdf585ae0e302d6206451
+  relationship: adapts
+  note: The matrix pairing and bounded annihilation predicate are adapted from the GLN framework.
+    The price and cutting-plane analysis addresses a finite recovery problem.
+- id: https://github.com/d3lefts/nightfall-gln-tensor-transfer/tree/5839f0d7f04ab29d34d022d5eac861ea94f7e597
+  relationship: builds-on
+  note: Uses the same matrix conventions. The prior submission concerns tensor transference,
+    with different theorem statements.
+status:
+  scope: Finite matrix recovery and cutting-plane proofs. Prices use a maximum individual offer
+    cost. Compression may increase coefficients and change depth zero. The depth theorem assumes
+    EmptyFlat. The support-based lower implication leaves the existence of the input body to
+    a separate written argument.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI ChatGPT and Codex
+    tool_setup: Multi-agent mathematical development, Lean 4 and Mathlib, declaration extraction
+      and comparison, Python checks
+  notes: Devin J. Wright directed the investigation. AI agents made substantive mathematical
+    and formal contributions, including proof discovery, Lean implementation, checking, statement
+    selection and preparation for submission. Exact historical model identifiers and cost were
+    not recorded.
+fidelity:
+  divergences: Finite matrix recovery and cutting-plane proofs. Prices use a maximum individual
+    offer cost. Compression may increase coefficients and change depth zero. The depth theorem
+    assumes EmptyFlat. The support-based lower implication leaves the existence of the input
+    body to a separate written argument.
+review:
+  status: agent-reviewed
+  notes: Separate AI agents reviewed the proof arguments and checked the lower-bound schedule.
+    The research notes distinguish written results from the Lean endpoints. This is not independent
+    human peer review.
+acknowledgements: The GLN authors and contributors for the bounded annihilator framework, and
+  the developers of Lean and Mathlib.
